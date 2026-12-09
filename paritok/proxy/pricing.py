@@ -66,6 +66,8 @@ INPUT_USD_PER_MTOK: dict[str, float] = {
     "o3-pro": 20.0,
     "o3-mini": 1.10,
     "o3": 2.00,
+    # https://platform.minimax.io/docs/pricing/overview
+    "minimax-m4": 0.80,
     # MiniMax-M3.1-Flash has a flat rate, overriding the shorter M3 tier prefix.
     # https://platform.minimax.io/docs/guides/pricing-paygo
     "minimax-m3.1-flash": 0.15,
@@ -140,6 +142,8 @@ CACHE_READ_MULT: dict[str, float] = {
     "gpt-4o": 0.5,
     "o4": 0.25,
     "o3": 0.25,
+    # M4: $0.05/M cached ÷ $0.80/M uncached.
+    "minimax-m4": 0.0625,
     # Flash: $0.015/M cache read / $0.15/M input = 10%; M3 and legacy stay at 20%.
     "minimax-m3.1-flash": 0.1,
     "minimax": 0.2,

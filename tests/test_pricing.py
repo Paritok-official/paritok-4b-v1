@@ -6,6 +6,7 @@ from paritok.proxy.pricing import cache_read_multiplier, input_price_per_token, 
 @pytest.mark.parametrize(
     ("model", "expected_price"),
     [
+        ("MiniMax-M4", 0.80),
         ("MiniMax-M3", 0.30),
         ("MiniMax-M2.7", 0.30),
         ("minimax/MiniMax-M3", 0.30),
@@ -30,6 +31,7 @@ def test_minimax_input_prices(model, expected_price):
         # namespaced id resolves the same
         ("minimax/MiniMax-M3", 600_000, 0.60),
         ("minimax/MiniMax-M3", 100_000, 0.30),
+        ("MiniMax-M4", 600_000, 0.80),
         # M2.7 has no ladder -> flat rate, input length ignored
         ("MiniMax-M2.7", 600_000, 0.30),
     ],

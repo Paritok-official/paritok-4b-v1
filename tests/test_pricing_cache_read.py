@@ -37,6 +37,10 @@ def test_flash_cache_read_is_10_percent_of_base_input(model):
     assert cache_read_multiplier(model) == pytest.approx(0.1)
 
 
+def test_minimax_m4_cache_read_uses_its_documented_input_rate():
+    assert cache_read_multiplier("MiniMax-M4") == pytest.approx(0.05 / 0.80)
+
+
 def test_unknown_model_still_uses_the_default_multiplier():
     assert cache_read_multiplier("some-unlisted-model") == pytest.approx(
         DEFAULT_CACHE_READ_MULT
